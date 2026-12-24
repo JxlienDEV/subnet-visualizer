@@ -43,3 +43,8 @@ export function networkAddress(ip, prefix) {
 export function broadcastAddress(ip, prefix) {
   return (ip | ~prefixToMask(prefix)) >>> 0;
 }
+
+/** Number of addresses in the subnet, including network and broadcast. */
+export function countAddresses(prefix) {
+  return 2 ** (32 - prefix);
+}

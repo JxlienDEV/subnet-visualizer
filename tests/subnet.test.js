@@ -41,3 +41,10 @@ test('network and broadcast address mark the ends of the subnet', () => {
   assert.equal(subnet.formatIp(subnet.networkAddress(ip, 0)), '0.0.0.0');
   assert.equal(subnet.formatIp(subnet.broadcastAddress(ip, 0)), '255.255.255.255');
 });
+
+test('countAddresses doubles with every host bit', () => {
+  assert.equal(subnet.countAddresses(32), 1);
+  assert.equal(subnet.countAddresses(30), 4);
+  assert.equal(subnet.countAddresses(24), 256);
+  assert.equal(subnet.countAddresses(0), 4294967296);
+});
