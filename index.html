@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See how an IPv4 subnet works, bit by bit.">
+  <title>Subnet Visualizer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23141414'/><rect x='2' y='4' width='5' height='8' fill='%23ededed'/><rect x='9.5' y='4.5' width='4' height='7' fill='none' stroke='%23ededed' stroke-dasharray='1.5 1'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Subnet Visualizer</h1>
+      <p>An IP address is 32 bits. The first part names the network, the rest names the device.</p>
+    </header>
+
+    <div class="controls">
+      <div>
+        <label for="cidr">Address and prefix</label>
+        <input id="cidr" type="text" autocomplete="off" spellcheck="false" aria-describedby="error">
+        <p id="error" role="alert"></p>
+      </div>
+      <div>
+        <label for="prefix">Network bits: <output id="prefix-value" for="prefix"></output></label>
+        <input id="prefix" type="range" min="0" max="32">
+      </div>
+    </div>
+
+    <div id="examples" class="examples" role="group" aria-label="Examples"></div>
+
+    <section aria-label="Bits of the address">
+      <div id="octets" class="octets"></div>
+      <p class="legend">
+        <span class="swatch network"></span> Network
+        <span class="swatch host"></span> Device
+        <span class="hint">Click a bit to flip it.</span>
+      </p>
+    </section>
+
+    <section aria-label="Result">
+      <p id="summary" class="summary" aria-live="polite"></p>
+      <dl id="facts"></dl>
+    </section>
+  </main>
+</body>
+</html>
