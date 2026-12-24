@@ -1,0 +1,14 @@
+{
+  "name": "subnet-visualizer",
+  "version": "0.1.0",
+  "description": "See how an IPv4 subnet works, bit by bit.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
