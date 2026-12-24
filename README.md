@@ -1,10 +1,10 @@
 # Subnet Visualizer
 
-[![Tests](https://github.com/Anonym246/subnet-visualizer/actions/workflows/test.yml/badge.svg)](https://github.com/Anonym246/subnet-visualizer/actions/workflows/test.yml)
+[![Tests](https://github.com/JxlienDEV/subnet-visualizer/actions/workflows/test.yml/badge.svg)](https://github.com/JxlienDEV/subnet-visualizer/actions/workflows/test.yml)
 
 See how an IPv4 subnet works, bit by bit.
 
-**[Open the live demo](https://anonym246.github.io/subnet-visualizer/)**
+**[Open the live demo](https://jxliendev.github.io/subnet-visualizer/)**
 
 ![The address 192.168.178.42/24 shown as 32 bits. The first 24 are filled and belong to the network, the last 8 are dashed and belong to the device.](docs/screenshot.png)
 
@@ -23,7 +23,7 @@ See how an IPv4 subnet works, bit by bit.
 You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```
-git clone https://github.com/Anonym246/subnet-visualizer.git
+git clone https://github.com/JxlienDEV/subnet-visualizer.git
 cd subnet-visualizer
 npm start
 ```
