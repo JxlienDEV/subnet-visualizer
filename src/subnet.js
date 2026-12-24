@@ -48,3 +48,32 @@ export function broadcastAddress(ip, prefix) {
 export function countAddresses(prefix) {
   return 2 ** (32 - prefix);
 }
+
+/**
+ * Takes "192.168.178.42/24" and returns everything the page and the API show.
+ * Normally the first and last address are reserved for network and broadcast.
+ * /31 (a link between two routers) and /32 (a single host) are exceptions
+ * where every address is usable.
+ */
+export function describeSubnet(cidr) {
+  const [, address, prefixText] = cidr.trim().match(/^([^/]+)\/(\d{1,2})$/) ?? [];
+  if (!address) throw new Error(`Expected an address like 192.168.0.1/24, got "${cidr}"`);
+
+  const ip = parseIp(address);
+  const prefix = Number(prefixText);
+  const network = networkAddress(ip, prefix);
+  const broadcast = broadcastAddress(ip, prefix);
+  const reserved = prefix >= 31 ? 0 : 1;
+
+  return {
+    address: formatIp(ip),
+    prefix,
+    mask: formatIp(prefixToMask(prefix)),
+    network: formatIp(network),
+    broadcast: formatIp(broadcast),
+    firstHost: formatIp(network + reserved),
+    lastHost: formatIp(broadcast - reserved),
+    usableHosts: countAddresses(prefix) - 2 * reserved,
+    bits: toBits(ip),
+  };
+}
